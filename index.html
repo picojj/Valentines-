@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --express-bg: #f5f1e8;
+            --express-text: #3a3028;
+            --express-accent: #8b7355;
+            
+            --christmas-bg: #1a3a2e;
+            --christmas-light: #e8f3f1;
+            --christmas-red: #c73e1d;
+            --christmas-green: #2d5f4d;
+            --christmas-gold: #d4af37;
+            
+            --newyear-bg: #0f1419;
+            --newyear-light: #e8e4df;
+            --newyear-gold: #ffd700;
+            --newyear-silver: #c0c0c0;
+            --newyear-accent: #4a90e2;
+            
+            --valentine-bg: #fef8f5;
+            --valentine-dark: #705d56;
+            --valentine-rose: #d8a5a0;
+            --valentine-blush: #f4e6e2;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 80px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            z-index: 1000;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(255, 255, 255, 0.9);
+            transform: scale(1.3);
+        }
+
+        /* EXPRESS SECTION */
+        #express {
+            background: linear-gradient(135deg, var(--express-bg) 0%, #e8dfd0 100%);
+            color: var(--express-text);
+        }
+
+        #express::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(139, 115, 85, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        #express h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 400;
+            margin-bottom: 40px;
+            line-height: 1.2;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+
+        #express .message {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.6s;
+            color: var(--express-accent);
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        #express .prose {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            line-height: 1.9;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.9s;
+            max-width: 700px;
+        }
+
+        #express .prose p {
+            margin-bottom: 20px;
+        }
+
+        /* CHRISTMAS SECTION */
+        #christmas {
+            background: linear-gradient(to bottom, var(--christmas-bg) 0%, #0d261f 100%);
+            color: var(--christmas-light);
+        }
+
+        #christmas::before {
+            content: '❄';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.03;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotate 60s linear infinite;
+        }
+
+        .snowflakes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .snowflake {
+            position: absolute;
+            color: var(--christmas-light);
+            opacity: 0.6;
+            animation: fall linear infinite;
+        }
+
+        #christmas h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.8rem, 5vw, 4rem);
+            margin-bottom: 30px;
+            color: var(--christmas-gold);
+            font-weight: 300;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+
+        #christmas .content {
+            font-size: clamp(1rem, 1.5vw, 1.25rem);
+            line-height: 1.9;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.6s;
+        }
+
+        #christmas .highlight {
+            color: var(--christmas-red);
+            font-weight: 600;
+        }
+
+        .ornament {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            animation: swing 3s ease-in-out infinite;
+        }
+
+        .ornament:nth-child(1) {
+            background: var(--christmas-red);
+            top: 15%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .ornament:nth-child(2) {
+            background: var(--christmas-gold);
+            top: 25%;
+            right: 15%;
+            animation-delay: 0.5s;
+        }
+
+        .ornament:nth-child(3) {
+            background: var(--christmas-green);
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 1s;
+        }
+
+        /* NEW YEAR SECTION */
+        #newyear {
+            background: linear-gradient(to bottom, var(--newyear-bg) 0%, #1a1f2e 100%);
+            color: var(--newyear-light);
+        }
+
+        #newyear::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(2px 2px at 20% 30%, white, transparent),
+                radial-gradient(2px 2px at 60% 70%, white, transparent),
+                radial-gradient(1px 1px at 50% 50%, white, transparent),
+                radial-gradient(1px 1px at 80% 10%, white, transparent),
+                radial-gradient(2px 2px at 90% 60%, white, transparent),
+                radial-gradient(1px 1px at 33% 80%, white, transparent);
+            background-size: 200% 200%;
+            background-position: 0% 0%;
+            opacity: 0.4;
+            animation: stars 100s linear infinite;
+        }
+
+        #newyear h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            margin-bottom: 35px;
+            background: linear-gradient(135deg, var(--newyear-gold) 0%, var(--newyear-silver) 50%, var(--newyear-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 400;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+
+        #newyear .content {
+            font-size: clamp(1rem, 1.5vw, 1.25rem);
+            line-height: 1.9;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.6s;
+        }
+
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--newyear-gold);
+            box-shadow: 0 0 10px var(--newyear-gold);
+        }
+
+        .firework:nth-child(1) {
+            top: 20%;
+            left: 15%;
+            animation: explode 2s ease-out infinite;
+        }
+
+        .firework:nth-child(2) {
+            top: 30%;
+            right: 20%;
+            animation: explode 2s ease-out infinite 0.5s;
+            background: var(--newyear-accent);
+            box-shadow: 0 0 10px var(--newyear-accent);
+        }
+
+        .firework:nth-child(3) {
+            bottom: 25%;
+            left: 25%;
+            animation: explode 2s ease-out infinite 1s;
+            background: var(--newyear-silver);
+            box-shadow: 0 0 10px var(--newyear-silver);
+        }
+
+        /* VALENTINE SECTION */
+        #valentine {
+            background: linear-gradient(135deg, var(--valentine-bg) 0%, var(--valentine-blush) 100%);
+            color: var(--valentine-dark);
+        }
+
+        #valentine::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(216, 165, 160, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+            animation: float 25s infinite ease-in-out reverse;
+        }
+
+        #valentine h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            margin-bottom: 40px;
+            color: var(--valentine-rose);
+            font-weight: 300;
+            letter-spacing: 1px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+
+        #valentine .love-letter {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            line-height: 2;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.6s;
+            max-width: 650px;
+        }
+
+        #valentine .love-letter p {
+            margin-bottom: 25px;
+        }
+
+        #valentine .signature {
+            margin-top: 40px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            color: var(--valentine-rose);
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 1.2s;
+        }
+
+        .heart {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            opacity: 0.2;
+            animation: heartbeat 3s ease-in-out infinite;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 48px;
+            background: var(--valentine-rose);
+            border-radius: 50px 50px 0 0;
+        }
+
+        .heart::before {
+            left: 15px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        .heart:nth-child(1) {
+            top: 15%;
+            right: 10%;
+            animation-delay: 0s;
+        }
+
+        .heart:nth-child(2) {
+            bottom: 20%;
+            right: 20%;
+            animation-delay: 1s;
+        }
+
+        .heart:nth-child(3) {
+            top: 60%;
+            left: 5%;
+            animation-delay: 2s;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            33% {
+                transform: translate(30px, -30px) rotate(5deg);
+            }
+            66% {
+                transform: translate(-20px, 20px) rotate(-5deg);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        @keyframes swing {
+            0%, 100% {
+                transform: rotate(-5deg);
+            }
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        @keyframes stars {
+            0% {
+                background-position: 0% 0%;
+            }
+            100% {
+                background-position: 100% 100%;
+            }
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(20);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(40);
+                opacity: 0;
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.1);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 25px;
+            }
+
+            nav {
+                top: 20px;
+                right: 20px;
+                gap: 15px;
+            }
+
+            nav a {
+                width: 10px;
+                height: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#express" class="active"></a>
+        <a href="#christmas"></a>
+        <a href="#newyear"></a>
+        <a href="#valentine"></a>
+    </nav>
+
+    <section id="express">
+        <div class="container">
+            <h1>To the One I Love</h1>
+            <div class="message">
+                Every word here carries the weight of my heart...
+            </div>
+            <div class="prose">
+                <p>
+                    Hello baby!!!! So alam mo naman diba valentines day todayyy eh syempre hindi ako magpapatalooo HABWHSBWHSHAHA kahit man na malayo ako sayo, sa piling mo. Hindi naman magiging hadlang iyon para mapakita ko, sayo kung gaano kita kamahal, ma express ko siya. Sa bawat pag gawa ko ng mga ganito mas lalo tumitibay pagmamahal ko sayo mahal ko. And hehe masaya ako kasi na aapreciate it mo siya mahal ko and na fefeel ko na you really care for me baby like how so much!!! I care for you, hoay palagi kita namimiss HSBWHSBSH araw-araw na nga eh HABWHSHAHA hindi ko kaya mawalay sayo, iloveyou baby!!!
+                    
+                </p>
+                <p>
+                    Maraming salamat mahal ko, sa lahat ng ginagawa mo sa akin, sa ating dalawa from the updates, reassurances at sa lahat ng mga efforts mo. Nakikita ko iyon, na appreciate ko iyon, malaking bagay na iyon sa akin mahal ko sa bawat tulong na naibibigay mo, naalok mo. Malaking tulong na iyon, you're such a blessing you know that baby ko, and you're the girl of my dreams babyy, without you I'm no one baby hindi ako ganito kung hindi ka narito sa tabi ko. Ikaw nag silbi liwanag at gabay ko at nagbigay kukay sa akin mundo, ih kung wala ka, wala rin ako. Kaya dapat dito ka lang huh HSBWHSBAHSHAH ILOVEYOU!!!!! WAG IKAW ALISS AH HIHI KUNG ALIS IKAW SAMA AKUUUU HSBWHSBWHS ILOVEYOU!!!
+
+                </p>
+                <p>
+                   And mahal ko, ang ganda mo. Kahit man ano baguhin mo sa katawan mo, ano mangyari sa body mo. Ikaw pa rin pakakasalan ko, alam mo napapansin ko yung pag angat mo ng pants mo sa tummy mo kasi dati ginagawa ko iyan baby. Sana hindi mo siya gawin na ha pag nagsama na us, ulo hanggang paa, inside and outside maganda ka. Lahat ng parte mo maganda kahit man yung mga tinatago mo na nahihiya ilabas, maganda mahal ko. Mananatili kang maganda!!! cutieee!!! Sexy!!! Lahat lahat na sa aking mga mata. Bawat hubog ng katawan mo, sapat na para mabaliw ako, ikaw lang yung babae, and unang babae na nagpabaliw sa akin ng ganito. Kaya kahit ano man sinasabi ng iba oh sasabihin, ikaw una kong minahal. Mahal, wag na angat okay? Pag nagsama us i want na masanay ka na hindi mahiya sa katawan mo. Kasi mahal kita, maganda ka at habang buhay kitang mamahalin hihi ILOVEYOU SEXYYY!!!!! I LOVEE MY CHUBBYYY WIFEYYY AND IKAW IYONNNN HSBWHSHS!!!!!
+<br>
+<br>Mahal ko, sa munting mensahe ko sayo sa mga susunod na mga parte, sana mabasa mo mahal ko ng maayos hihi and naiparating ko ng maayos gusto ko maiparating, na mahal kita at patuloy na mamahalin, habang buhay.
+<br>
+<br>HAPPY VALENTINE'S BABYYY, MORE VALENTINE'S WITH UUU!!!
+
+            </div>
+        </div>
+    </section>
+
+    <section id="christmas">
+        <div class="snowflakes" id="snowflakes"></div>
+        <div class="ornament"></div>
+        <div class="ornament"></div>
+        <div class="ornament"></div>
+        <div class="container">
+            <h2>A Christmas Wish</h2>
+            <div class="content">
+                <p>
+                    HOAY BABY MERYY CHRISTMASSS HSBWYSBWHSHSHS ILOVEYOU!!! MORE CHRISTMAS WITH UU!!! I can't believe that we're still together and gusto iyon hays, pasko na mahal ko at ikaw pa rin nasa isip ko. araw-araw ka naman nasa isip ko mahal ko walang araw na hindi ih. Alam mo malaking pasalamat ko sa Panginoon, kasi kahit anong problema man dumating sa atin patuloy niya tayo pinapatatag, tinutulungan, ginagabayan. Kaya malaking pasalamat ko sakanya at sayo rin dahil sa patuloy mo na pag cooperate mahal sa atin sa akin. Sa tuwing may problema tayo oh munting hindi pag kakaintindihan nanantili ka kahit na alam ko, hindi mo kaya. Hindi naman kita sinisisi oh kahit ano man na nasanay ka sa nakaraan. Pero, cheer up baby, nasa piling na kita, aalagaan kita, mamahalin kita. I'll show you gaano kita kamahal mahal ko hindi na mauulit yung mga maling ginawa nung mga nauna sa akin, mas uunahin ko ang kalagayan mo bago ang sarili ko. Kasi nga ih kasiyahan mo muna bago ako misis ko HABAUAHAHAH
+
+                </p>
+                <p style="margin-top: 25px;">
+                    Hindi ako mag sisisi na mahalin ka at patuloy na minamahal kasi sayo, nakita ko ang mundo ko, ikaw ang mundo ko mahal. Ikaw ang rason bakit ako patuloy na lumalaban, ginagawa ang lahat para maging better ako mahal ko para sa atin at sayo. Kung magtatanong ka kung deserve mo ba, ayan ka nanaman HABWYSBAHAH mahal lahat ng tao deserve mahalin, deserving ka mahal, deserve mo mahalin ng buong buo. Nukaba, iloveyou baby ko!!!! Patuloy tayo magkasama tuwing pasko okay? Simula ngayon at sa mga susunod na pasko gusto ko ikaw ang nasa tabi ko misis ko. Kahit anong mangyari sa akin ka, at sayo ako, iisa tayo hihi 
+
+                </p>
+                <p style="margin-top: 25px;">
+                    Muli, merry christmas baby!!!!
+
+            </div>
+        </div>
+    </section>
+
+    <section id="newyear">
+        <div class="firework"></div>
+        <div class="firework"></div>
+        <div class="firework"></div>
+        <div class="container">
+            <h2>New Year, Same Love, Deeper Bond</h2>
+            <div class="content">
+                <p>
+                    BABYY!!!! HAPPY NEW YEARR!!! Hays, happy new year babyy, happy 2026!!!! MORE NEW YEAR WITH YOUUU!!!! Hindi man naging maayos and simula ng taon sa atin pero hindi yon magiging basehan kung paano kita ta-tratuhin okay? Kahit na naging ganon ang bungad sa atin still, ikaw pa rin ang mamahalin kasi diba tayo lang habang buhay mahal ko ikaw habang buhay kong mamahalin baby ko hihi
+
+                </p>
+                <p style="margin-top: 25px;">
+                   Ikaw ang una't huli ko, at mananatiling ganon iyon kasi kahit ano man ang dumaan, mangyari sa ating pagsasama oh pagmamahalan eh hinding hindi magbabago pagtingin ko sayo, kasi simula palang na nakilaka kita pinatibok mo na kaagad ang aking puso HSBWYSHSHS hoay, binigyan mo kulay buhay ko and ikaw nagsilbing inspirasyon at motibasyon ko sa pang araw-araw. Because of you, i am what i am today, you're the only reason why i became like this baby, and always remember that you're not building a man for another woman but for yourself to keep okay? And never ever magbabago iyon mahal ko, okayy? Iloveyou baby!!!
+
+
+                </p>
+                <p style="margin-top: 25px;">
+                    Here's to midnight kisses, fresh starts, endless possibilities, and the greatest blessing of all loving you for another year and many more to come. Happy New Year, my babyy, may this year will bring us more happiness and more love for each other and hopefully this ear will open a lot more oppurtunities for us, for you and me. May God guide us babyy in everything baby iloveyou!!!! once again Happy New Year!!!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="valentine">
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="container">
+            <h2>Forever My Valentine</h2>
+            <div class="love-letter">
+                <p>
+                    This might be short but i want this full of meaningful words na dapat mong marinig because you deserve it<br>
+                    <br>On this day of love, I want you to know that you are my today, my tomorrow, and every day in between. You've taught me what it means to truly love someone to see them, to hold them, to choose them over and over again.
+                </p>
+                <p>
+                    My heart belongs to you in the quietest moments and the grandest celebrations. In your eyes, I've found home. In your arms, I've found safety. In your love, I've found my forever.
+                </p>
+                <p>
+                    You are the most beautiful chapter of my life, and I am grateful every single day that our stories intertwined. Thank you for being my partner, my best friend, my everything.
+                </p>
+                <p>
+                    I love you more than words could ever express, more than actions could ever show. may our chapter, our book, will never come to an end. You are my heart, my soul, my eternal Valentine.
+                </p>
+            </div>
+            <div class="signature">
+                With all my love, always
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Snowflakes
+        const snowflakesContainer = document.getElementById('snowflakes');
+        for (let i = 0; i < 50; i++) {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.textContent = '❄';
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            snowflake.style.animationDelay = Math.random() * 5 + 's';
+            snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+            snowflakesContainer.appendChild(snowflake);
+        }
+
+        // Navigation active state
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
